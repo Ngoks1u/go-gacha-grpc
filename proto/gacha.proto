@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package proto;
+// 指定生成代码的包路径
+option go_package = "./pb";
+
+service PlayerService {
+    // 注册
+    rpc Register(RegisterRequest) returns (RegisterResponse);
+    // 登录
+    rpc Login(LoginRequest) returns (LoginResponse);
+    // 充值
+    rpc Recharge(RechargeRequest) returns (RechargeResponse);
+    // 抽卡
+    rpc Gacha(GachaRequest) returns (GachaResponse);
+}
+
+// --- 注册 ---
+message RegisterRequest {
+    string user_name = 1;
+    string password = 2;
+}
+
+message RegisterResponse {
+    int32  code = 1; // 0:成功, 1:用户名已存在, 2:参数错误
+    string msg  = 2;
+    string user_id = 3;
+}
+
+// --- 登录 ---
+message LoginRequest {
+    string user_name = 1;
+    string password = 2;
+}
+
+message LoginResponse {
+    int32  code  = 1;
+    string user_id = 2;
+    string msg   = 3;
+    string token = 4; // 登录成功后返回 JWT
+}
+
+// --- 充值 ---
+message RechargeRequest {
+    string user_id = 1;
+    int32  amount  = 2; // 充值钻石数量
+}
+
+message RechargeResponse {
+    int32 code = 1;
+    string msg = 2;
+    int32  new_diamond = 3; // 充值后的钻石余额
+}
+
+// --- 抽卡 ---
+message GachaRequest {
+    string user_id = 1;
+    int32  count   = 2;
+}
+
+message GachaResponse {
+    int32           code  = 1;
+    string          msg   = 2;
+    repeated string items = 3;
+    int32           last_diamond = 4; // 抽完后剩下的钻石
+}

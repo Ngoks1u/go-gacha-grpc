@@ -1,0 +1,17 @@
+server:
+  port: 8088
+  name: "gacha-service"
+
+mongo:
+  uri: "mongodb://admin:123456@mongo:27017"
+  db_name: "game_db" # 游戏数据库
+
+redis:
+  addr: "redis:6379"
+  password: ""
+  db: 0
+
+game:
+  initial_diamonds: 1000 # 新号送1000钻石
+  gacha_cost: 160        # 抽一次卡消耗160钻
+  stamina_max: 160       # 体力上限
